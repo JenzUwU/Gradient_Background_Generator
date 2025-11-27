@@ -1,0 +1,158 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body layout */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(45deg, #885b58, #03ab86);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Main container */
+.container {
+    position: relative;
+    width: 90vw;
+    max-width: 600px;
+    aspect-ratio: 5 / 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    border: 4px solid #ff00ff;
+    border-radius: 20px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 20px #ff00ff;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+/* Heading */
+h1 {
+    font-size: 36px;
+    font-weight: bold;
+    font-family: "Comic Sans MS", sans-serif;
+    color: #3c0c34;
+    text-shadow: 
+        0 0 5px #fff,
+        0 0 10px #ff66cc,
+        0 0 20px #ff00ff,
+        0 0 40px #ff3399;
+    padding-top: 5%;
+    /* margin-bottom: 10px; */
+}
+
+/* Button stack */
+.button-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+/* Neon buttons */
+button {
+    font-family: "Comic Sans MS", sans-serif;
+    background-color: #ff66cc;
+    color: #000;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    width: 250px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 10px #ff66cc, 0 0 20px #ff00ff;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff66cc, 0 0 40px #ff00ff;
+}
+#generateBtn {
+    align-self: center;
+    margin-bottom: 10px;
+}
+/* Arrow buttons */
+#prevBtn, #nextBtn {
+    margin:0 5%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 0;
+    height: 0;
+}
+
+/* Left arrow */
+#prevBtn {
+    left: 10px;
+    border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+    border-right: 30px solid #ff66cc;
+    filter: drop-shadow(0 0 10px #ff66cc) drop-shadow(0 0 20px #ff00ff);
+}
+
+/* Right arrow */
+#nextBtn {
+    right: 10px;
+    border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+    border-left: 30px solid #ff66cc;
+    filter: drop-shadow(0 0 10px #ff66cc) drop-shadow(0 0 20px #ff00ff);
+}
+
+#prevBtn:hover, #nextBtn:hover {
+    filter: drop-shadow(0 0 20px #ff66cc) drop-shadow(0 0 40px #ff00ff);
+}
+
+/* CSS code display */
+#cssCode {
+    font-family: monospace;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 10px 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ff00ff;
+    margin-bottom: 10px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    width: 90%;
+}
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .container {
+        width: 95vw;          /* take almost full width */
+        aspect-ratio: auto;   /* let height adjust naturally */
+        padding: 15px;        /* smaller padding */
+    }
+
+    h1 {
+        font-size: 22px;      /* shrink heading */
+        margin-bottom: 15px;
+    }
+
+    button {
+        width: 160px;         /* smaller buttons */
+        font-size: 16px;
+        padding: 10px 20px;
+    }
+
+    #cssCode {
+        font-size: 14px;      /* smaller code text */
+        width: 100%;
+    }
+}
